@@ -41,17 +41,20 @@ export function FeatureCards({ translations }: FeatureCardsProps) {
         </p>
       </div>
       
-      <div className="flex justify-center gap-2 sm:gap-4 lg:gap-6">
+      <div className="flex justify-center gap-4">
         {features.map((feature, index) => (
           <div
             key={index}
-            className="glass-card rounded-xl sm:rounded-2xl p-3 sm:p-4 lg:p-6 text-center group hover:scale-105 transition-all duration-300 flex-1"
+            className="rounded-2xl p-6 text-center group hover:scale-105 transition-all duration-200 flex-1
+                      bg-white/40 backdrop-blur-2xl backdrop-saturate-150 border border-white/60
+                      shadow-[0_4px_20px_rgba(0,0,0,0.12)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.15)]"
           >
-            <div className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 mx-auto mb-2 sm:mb-3 rounded-lg sm:rounded-xl lg:rounded-2xl liquid-icon flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-              <feature.icon className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-white" />
+            <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-white/50 backdrop-blur-2xl backdrop-saturate-150
+                          border border-white/60 shadow-[0_4px_20px_rgba(0,0,0,0.12)] flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+              <feature.icon className="w-6 h-6 text-gray-700" />
             </div>
-            <h3 className="text-sm sm:text-base lg:text-lg font-semibold text-gray-800 mb-1 sm:mb-2 whitespace-nowrap">{feature.title}</h3>
-            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed hidden sm:block">{feature.description}</p>
+            <h3 className="text-lg font-semibold text-gray-800 mb-2 whitespace-nowrap">{feature.title}</h3>
+            <p className="text-sm text-gray-600 leading-relaxed hidden sm:block">{feature.description}</p>
           </div>
         ))}
       </div>

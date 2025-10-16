@@ -48,6 +48,25 @@ export interface Translations {
   
   // Search History
   searchHistory: string;
+  
+  // Profile
+  profile: string;
+  personalInfo: string;
+  editProfile: string;
+  save: string;
+  cancel: string;
+  logout: string;
+  lastUpdated: string;
+  name: string;
+  email: string;
+  evmAddress: string;
+  farcasterId: string;
+  bio: string;
+  website: string;
+  notSet: string;
+  selectAvatar: string;
+  uploadAvatar: string;
+  chooseDefaultAvatar: string;
   records: string;
   showAll: string;
   collapse: string;
@@ -124,8 +143,27 @@ export const translations: Record<'en' | 'zh', Translations> = {
     helpful: 'Helpful',
     notHelpful: 'Not Helpful',
     
-    // Search History
-    searchHistory: 'Search History',
+  // Search History
+  searchHistory: 'Search History',
+  
+  // Profile
+  profile: 'Profile',
+  personalInfo: 'Personal Information',
+  editProfile: 'Edit Profile',
+  save: 'Save',
+  cancel: 'Cancel',
+  logout: 'Log Out',
+  lastUpdated: 'Last updated',
+  name: 'Name',
+  email: 'Email',
+  evmAddress: 'EVM Wallet Address',
+  farcasterId: 'Farcaster ID',
+  bio: 'Bio',
+  website: 'Website',
+  notSet: 'Not Set',
+  selectAvatar: 'Select Avatar',
+  uploadAvatar: 'Upload Avatar',
+  chooseDefaultAvatar: 'Choose Default Avatar',
     records: 'records',
     showAll: 'Show all',
     collapse: 'Collapse',
@@ -200,8 +238,27 @@ export const translations: Record<'en' | 'zh', Translations> = {
     helpful: '有用',
     notHelpful: '无用',
     
-    // Search History
-    searchHistory: '搜索历史',
+  // Search History
+  searchHistory: '搜索历史',
+  
+  // Profile
+  profile: '个人资料',
+  personalInfo: '个人信息',
+  editProfile: '编辑资料',
+  save: '保存',
+  cancel: '取消',
+  logout: '退出登录',
+  lastUpdated: '最后更新',
+  name: '姓名',
+  email: '邮箱',
+  evmAddress: 'EVM钱包地址',
+  farcasterId: 'Farcaster ID',
+  bio: '个人简介',
+  website: '个人网站',
+  notSet: '未设置',
+  selectAvatar: '选择头像',
+  uploadAvatar: '上传头像',
+  chooseDefaultAvatar: '选择默认头像',
     records: '条记录',
     showAll: '展开全部',
     collapse: '收起',

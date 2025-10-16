@@ -8,6 +8,8 @@ import { SearchHistory } from '@/components/SearchHistory';
 import { FeatureCards } from '@/components/FeatureCards';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { HomeButton } from '@/components/HomeButton';
+import { AuthButton } from '@/components/AuthButton';
+import { FlowingLights, ParticleLights, WaveLights } from '@/components/FlowingLights';
 import { Sparkles, Zap, Globe } from 'lucide-react';
 import { translations, Translations } from '@/lib/translations';
 
@@ -130,53 +132,64 @@ export default function Home() {
   };
 
       return (
-        <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-300 via-gray-300 to-blue-300 p-4 sm:p-6 lg:p-8 font-sans">
-          {/* iOS 26液态背景 */}
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-200/80 via-gray-200/70 to-blue-200/80"></div>
-          <div className="absolute top-1/4 left-1/5 h-64 w-64 sm:h-80 sm:w-80 lg:h-96 lg:w-96 animate-pulse rounded-full bg-gradient-to-br from-blue-400/15 to-indigo-400/15 blur-3xl"></div>
-          <div className="absolute right-1/5 bottom-1/4 h-48 w-48 sm:h-64 sm:w-64 lg:h-80 lg:w-80 animate-pulse rounded-full bg-gradient-to-br from-purple-400/15 to-pink-400/15 blur-3xl delay-1000"></div>
+        <div className="min-h-screen bg-gradient-to-br from-blue-100 via-indigo-100 to-purple-100 relative overflow-hidden flex items-center justify-center p-8 font-sans">
+          {/* 流动光效背景 */}
+          <FlowingLights />
+          <ParticleLights />
+          <WaveLights />
+          
+          {/* iOS风格光晕背景 */}
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-50/80 via-indigo-50/60 to-purple-50/80"></div>
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-violet-300/40 to-blue-300/40 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-br from-purple-300/40 to-pink-300/40 rounded-full blur-3xl"></div>
 
-          <div className="relative z-10">
+          <div className="relative z-10 w-full max-w-4xl">
                 {/* Header */}
                 <header className="container mx-auto px-2 sm:px-4 py-4 sm:py-6 lg:py-8">
-                  {/* 右上角语言切换 */}
-                  <div className="flex justify-end mb-2 sm:mb-4">
+                  {/* 右上角语言切换和登录 */}
+                  <div className="flex justify-between items-center mb-2 sm:mb-4">
+                    <AuthButton />
                     <LanguageToggle onLanguageChange={handleLanguageChange} />
                   </div>
                   
-                  <div className="text-center mb-8 sm:mb-10 lg:mb-12 animate-fade-in">
-                    <div className="flex items-center justify-center gap-2 sm:gap-3 lg:gap-4 mb-4 sm:mb-6 lg:mb-8">
-                      <div className="flex h-12 w-12 sm:h-14 sm:w-14 lg:h-16 lg:w-16 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 shadow-[0_4px_16px_rgba(59,130,246,0.3)] backdrop-blur-sm">
-                        <Sparkles className="h-6 w-6 sm:h-7 sm:w-7 lg:h-8 lg:w-8 text-white" />
+                  {/* 品牌展示区域 */}
+                  <div className="text-center mb-12">
+                    {/* 主品牌LOGO */}
+                    <div className="relative inline-block mb-8">
+                      <div className="relative w-24 h-24 rounded-3xl overflow-hidden
+                                    bg-white/40 backdrop-blur-2xl backdrop-saturate-150
+                                    border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.15),inset_0_1px_2px_rgba(255,255,255,0.6)]">
+                        {/* LOGO图标 */}
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <Sparkles className="w-10 h-10 text-gray-700" />
+                        </div>
                       </div>
-                      <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 tracking-tight">
-                        {t.title}
-                      </h1>
                     </div>
-                    <p className="text-sm sm:text-base lg:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed px-4">
-                      {t.description}
-                    </p>
+
+                    {/* 品牌文字 */}
+                    <h1 className="text-4xl font-bold text-gray-800 mb-2">{t.title}</h1>
+                    <p className="text-gray-600 text-lg">{t.description}</p>
                   </div>
 
           {/* Search Section */}
-          <div className="mb-6 sm:mb-8 lg:mb-10 animate-slide-up animation-delay-200">
-            <div className="flex justify-center mb-4 sm:mb-6">
+          <div className="mb-8">
+            <div className="flex justify-center mb-4">
               <HomeButton 
                 onHome={handleHome} 
                 isVisible={!!query || !!results} 
                 lang={currentLang}
               />
             </div>
-                <SearchBar 
-                  onSearch={handleSearch} 
-                  isLoading={isLoading}
-                  translations={t}
-                />
+            <SearchBar 
+              onSearch={handleSearch} 
+              isLoading={isLoading}
+              translations={t}
+            />
           </div>
 
           {/* Search History */}
           {searchHistory.length > 0 && !query && (
-            <div className="mb-6 sm:mb-8 lg:mb-10 animate-slide-up animation-delay-400">
+            <div className="mb-8">
               <SearchHistory 
                 history={searchHistory} 
                 onSelect={handleSearch}
@@ -186,31 +199,31 @@ export default function Home() {
             </div>
           )}
 
-              {/* Search Results */}
-              {query && (
-                <div className="mb-6 sm:mb-8 lg:mb-10 animate-fade-in">
-                  <SearchResults 
-                    query={query}
-                    results={results}
-                    isLoading={isLoading}
-                    onRegenerate={handleRegenerate}
-                    onNewQuestion={handleNewQuestion}
-                    translations={t}
-                  />
-                </div>
-              )}
+          {/* Search Results */}
+          {query && (
+            <div className="mb-8">
+              <SearchResults 
+                query={query}
+                results={results}
+                isLoading={isLoading}
+                onRegenerate={handleRegenerate}
+                onNewQuestion={handleNewQuestion}
+                translations={t}
+              />
+            </div>
+          )}
 
           {/* Features Section */}
           {!query && (
-            <div className="animate-fade-in animation-delay-600">
+            <div>
               <FeatureCards translations={t} />
             </div>
           )}
         </header>
 
-            {/* Footer */}
-            <footer className="container mx-auto px-2 sm:px-4 py-6 sm:py-8 lg:py-10 text-center">
-              <div className="glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-4 lg:p-6 max-w-4xl mx-auto">
+          {/* Footer */}
+          <footer className="container mx-auto px-4 py-8 text-center">
+            <div className="bg-white/50 backdrop-blur-sm rounded-2xl p-6 max-w-4xl mx-auto">
                 <div className="flex items-center justify-center gap-2 mb-3 sm:mb-4">
                   <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
                   <span className="text-base sm:text-lg font-semibold text-gray-800">{t.footerTitle}</span>

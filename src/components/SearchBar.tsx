@@ -93,22 +93,32 @@ export function SearchBar({ onSearch, isLoading, translations }: SearchBarProps)
               }`} />
             </button>
             {/* Hover提示 */}
-            <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-800 text-white text-xs rounded opacity-0 group-hover/web-container:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-50">
-              打开联网搜索
+            <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-xs rounded-lg opacity-0 group-hover/web-container:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-50">
+              <div className="text-center">
+                <div className="font-medium">
+                  {enableWebSearch ? '关闭联网搜索' : '打开联网搜索'}
+                </div>
+                <div className="text-gray-300 mt-1">
+                  模型: {enableThinking ? 'qwen-plus (思考模式)' : 'qwen-plus'}
+                </div>
+                <div className="text-gray-300">
+                  {enableWebSearch ? '✓ 实时搜索已启用' : '✗ 实时搜索已关闭'}
+                </div>
+              </div>
               <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-800"></div>
             </div>
           </div>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="relative group">
-        <div className="relative">
+      <form onSubmit={handleSubmit} className="relative">
+        <div className="relative flex items-center">
           {/* 搜索图标 */}
-          <div className="absolute left-4 sm:left-6 lg:left-8 top-1/2 transform -translate-y-1/2 z-10">
+          <div className="absolute left-6 top-1/2 transform -translate-y-1/2 z-10">
             {isLoading ? (
-              <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-blue-500 animate-spin" />
+              <Loader2 className="w-5 h-5 text-blue-500 animate-spin" />
             ) : (
-              <Search className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-gray-500 group-hover:text-blue-500 transition-colors duration-300" />
+              <Search className="w-5 h-5 text-gray-500" />
             )}
           </div>
 
@@ -121,42 +131,42 @@ export function SearchBar({ onSearch, isLoading, translations }: SearchBarProps)
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             placeholder={translations.searchPlaceholder}
-            className={`search-input pl-12 sm:pl-16 lg:pl-20 pr-16 sm:pr-20 lg:pr-24 py-4 sm:py-5 lg:py-6 text-base sm:text-lg transition-all duration-500 ${
-              isFocused ? 'scale-105 shadow-2xl' : 'scale-100'
-            } ${isLoading ? 'cursor-not-allowed opacity-70' : ''}`}
+            className={`w-full pl-16 pr-28 py-5 text-lg rounded-3xl
+                      bg-white/40 backdrop-blur-2xl backdrop-saturate-150
+                      border border-white/60 shadow-[0_4px_20px_rgba(0,0,0,0.12)]
+                      focus:outline-none focus:bg-white/60 focus:shadow-[0_8px_32px_rgba(0,0,0,0.15)]
+                      transition-all duration-300 ${
+              isLoading ? 'cursor-not-allowed opacity-70' : ''
+            }`}
             disabled={isLoading}
           />
 
           {/* 搜索按钮 */}
-          <div className="absolute right-2 sm:right-4 lg:right-6 top-1/2 transform -translate-y-1/2">
-            <button
-              type="submit"
-              disabled={!query.trim() || isLoading}
-              className={`w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl sm:rounded-2xl font-medium transition-all duration-300 text-sm sm:text-base ${
-                !query.trim() || isLoading
-                  ? 'opacity-50 cursor-not-allowed scale-100 liquid-button'
-                  : 'liquid-button hover:scale-105 active:scale-95'
-              }`}
-            >
-              {isLoading ? (
-                <div className="flex items-center gap-1 sm:gap-2">
-                  <Loader2 className="w-3 h-3 sm:w-4 sm:h-4 animate-spin" />
-                  <span className="hidden sm:inline">{translations.searching}</span>
-                </div>
-              ) : (
-                <div className="flex items-center gap-1 sm:gap-2">
-                  <Sparkles className="w-3 h-3 sm:w-4 sm:h-4" />
-                  <span className="hidden sm:inline">{translations.search}</span>
-                </div>
-              )}
-            </button>
-          </div>
+          <button
+            type="submit"
+            disabled={!query.trim() || isLoading}
+            className={`absolute right-3 top-1/2 transform -translate-y-1/2 px-4 py-2 rounded-2xl font-medium transition-all duration-200
+                      backdrop-blur-2xl backdrop-saturate-150 border border-white/60
+                      shadow-[0_4px_20px_rgba(0,0,0,0.12)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.15)]
+                      active:scale-95 ${
+              !query.trim() || isLoading
+                ? 'opacity-50 cursor-not-allowed bg-white/20 text-gray-400'
+                : 'bg-white/50 text-gray-700 hover:bg-white/60'
+            }`}
+          >
+            {isLoading ? (
+              <div className="flex items-center gap-2">
+                <Loader2 className="w-4 h-4 animate-spin" />
+                <span>{translations.searching}</span>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-4 h-4" />
+                <span>{translations.search}</span>
+              </div>
+            )}
+          </button>
         </div>
-
-        {/* 聚焦时的光晕效果 */}
-        {isFocused && (
-          <div className="absolute inset-0 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-pink-500/20 blur-xl -z-10 animate-pulse-glow" />
-        )}
       </form>
     </div>
   );

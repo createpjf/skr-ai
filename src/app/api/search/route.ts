@@ -3,7 +3,7 @@ import { dashscopeAPI } from '@/lib/dashscope';
 
 export async function POST(req: NextRequest) {
   try {
-    const { query, enableWebSearch = false, conversationHistory = [], enableThinking = false } = await req.json();
+    const { query, enableWebSearch = true, conversationHistory = [], enableThinking = false } = await req.json();
 
     if (!query || typeof query !== 'string') {
       return NextResponse.json(
@@ -52,8 +52,6 @@ Answer:`;
       const result = await dashscopeAPI.generateText(
         messages,
         enableThinking ? 'qwen-plus' : 'qwen-plus',
-        0.7,
-        1000,
         enableWebSearch
       );
       
